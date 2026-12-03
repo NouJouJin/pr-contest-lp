@@ -12,7 +12,22 @@
 
 /* ---------- Airtable 申込フォーム ---------- */
 .airtable-form {
-  margin-top: 48px;
+  display: grid;
+  gap: 16px;
+}
+.airtable-form__guide {
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.airtable-form__guide h3 {
+  font-size: 1rem;
+  color: var(--green-deep);
+}
+.airtable-form__guide ul {
+  margin: 4px 0 0 1.3em;
+  line-height: 1.75;
 }
 .airtable-embed {
   display: block;
@@ -24,22 +39,25 @@
   box-shadow: 0 12px 32px rgba(47, 107, 87, 0.12);
 }
 .airtable-form__fallback {
-  margin-top: 16px;
-  color: var(--text-mid);
-  font-size: 0.92rem;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 14px 16px;
+  background: var(--green-mist);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.6;
 }
-.airtable-form__fallback a {
-  color: var(--green-deep);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.airtable-form__fallback .btn {
+  border-color: var(--green-deep);
 }
-.section--ink .airtable-form__fallback {
-  color: rgba(255, 255, 255, 0.78);
-}
-.section--ink .airtable-form__fallback a {
-  color: #ffffff;
+
+@media (max-width: 767px) {
+  .airtable-form__fallback .btn { width: 100%; padding-inline: 14px; }
 }
 
 /* =====================================================================
@@ -698,8 +716,8 @@ body[data-lp="partner"] .hero__inner {
   color: var(--green-deep);
 }
 .case-video__copy p {
-  margin: 12px 0 20px;
-  color: var(--text-mid);
+  margin-top: 12px;
+  color: var(--text);
   line-height: 1.85;
 }
 .case-video__player {
@@ -751,9 +769,9 @@ body[data-lp="partner"] .hero__inner {
 /* 募集プレスのキービジュアル */
 .hero--press .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
   grid-template-areas: "heading visual" "details visual";
-  max-width: 1192px;
+  max-width: 1380px;
   padding-block: 66px;
   gap: 16px clamp(24px, 4vw, 48px);
   align-items: center;
@@ -781,7 +799,7 @@ body[data-lp="partner"] .hero__inner {
 .hero--press .hero__proof { margin: 0 0 18px; }
 .hero--press .hero__cta { justify-content: flex-start; margin-bottom: 14px; }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .hero--press .hero__inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "heading" "visual" "details";
@@ -790,5 +808,12 @@ body[data-lp="partner"] .hero__inner {
     max-width: 700px;
     text-align: center;
   }
+  .hero--press .hero__key-visual { width: calc(100% + 16px); max-width: none; justify-self: center; }
   .hero--press .hero__cta { justify-content: center; }
 }
+
+body[data-lp="production"] .section--ink .section__eyebrow {
+  color: var(--green-deep);
+}
+body[data-lp="production"] :focus-visible { outline-color: var(--green-deep); }
+body[data-lp="production"] .footer :focus-visible { outline-color: var(--sun); }
