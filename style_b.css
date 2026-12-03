@@ -663,3 +663,132 @@ body[data-lp="partner"] .hero__inner {
     min-height: 0;
   }
 }
+
+/* 白井市事例ショートと主催者ロゴ */
+.nav__logo--with-mark {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.nav__logo-mark {
+  width: 49px;
+  height: auto;
+  flex: none;
+}
+.nav__logo-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-video {
+  max-width: 780px;
+  margin: 36px auto;
+  padding: 24px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 270px);
+  gap: 30px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+}
+.case-video__copy h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  color: var(--green-deep);
+}
+.case-video__copy p {
+  margin: 12px 0 20px;
+  color: var(--text-mid);
+  line-height: 1.85;
+}
+.case-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border: 0;
+  border-radius: 12px;
+}
+
+.footer__brand--with-mark {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.footer__brand--with-mark img {
+  width: 48px;
+  height: auto;
+}
+.footer__series-detail {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 767px) {
+  .case-video {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 16px 16px;
+  }
+  .case-video__player {
+    max-width: 270px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav__logo-mark { width: 38px; }
+  .nav__logo--with-mark .nav__logo-main { font-size: 0.85rem; }
+  .nav:has(.nav__logo--with-mark) .nav__cta {
+    white-space: nowrap;
+    padding-inline: 16px;
+  }
+}
+
+/* 募集プレスのキービジュアル */
+.hero--press .hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "heading visual" "details visual";
+  max-width: 1192px;
+  padding-block: 66px;
+  gap: 16px clamp(24px, 4vw, 48px);
+  align-items: center;
+  text-align: left;
+}
+.hero--press .hero__heading { grid-area: heading; }
+.hero--press .hero__details { grid-area: details; }
+.hero--press .hero__key-visual {
+  grid-area: visual;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.hero--press .hero__chip { margin-bottom: 18px; }
+.hero--press .hero__title {
+  margin-bottom: 0;
+  font-size: clamp(1.55rem, 2.75vw, 2.15rem);
+}
+.hero--press .hero__title-line { text-wrap: balance; }
+.hero--press .hero__lead { margin-bottom: 16px; }
+.hero--press .hero__lead .pc-only { display: none; }
+.hero--press .hero__proof { margin: 0 0 18px; }
+.hero--press .hero__cta { justify-content: flex-start; margin-bottom: 14px; }
+
+@media (max-width: 900px) {
+  .hero--press .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "visual" "details";
+    padding-block: 34px 46px;
+    gap: 20px;
+    max-width: 700px;
+    text-align: center;
+  }
+  .hero--press .hero__cta { justify-content: center; }
+}
